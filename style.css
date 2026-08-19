@@ -556,94 +556,148 @@ a { text-decoration: none; color: inherit; }
 ═══════════════════════════════════════════════ */
 .solution-section {
   position: relative;
-  padding: 80px 20px;
-  background: linear-gradient(160deg, #050514 0%, #091525 50%, #050514 100%);
-  border-top: 2px solid rgba(0,212,255,.5);
-  border-bottom: 2px solid rgba(0,212,255,.5);
+  padding: 90px 20px 80px;
+  background: linear-gradient(180deg, #03040f 0%, #061428 35%, #03040f 100%);
+  border-top: 2px solid rgba(0,212,255,.6);
+  border-bottom: 2px solid rgba(0,212,255,.6);
   overflow: hidden;
 }
 .solution-section::before {
   content: '';
   position: absolute;
-  top: -120px; left: 50%; transform: translateX(-50%);
-  width: 700px; height: 350px;
-  background: radial-gradient(ellipse at center, rgba(0,212,255,.13) 0%, transparent 70%);
+  top: -80px; left: 50%; transform: translateX(-50%);
+  width: 900px; height: 500px;
+  background: radial-gradient(ellipse at center, rgba(0,212,255,.18) 0%, rgba(0,100,255,.06) 40%, transparent 70%);
   pointer-events: none;
 }
-.solution-centered { text-align: center; }
+.solution-section::after {
+  content: '';
+  position: absolute;
+  bottom: -80px; left: 50%; transform: translateX(-50%);
+  width: 600px; height: 300px;
+  background: radial-gradient(ellipse at center, rgba(0,212,255,.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.solution-centered { text-align: center; position: relative; z-index: 1; }
 
 /* Badge above title */
 .sol-badge {
   display: inline-block;
   font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 3px;
+  font-weight: 900;
+  letter-spacing: 4px;
   text-transform: uppercase;
   color: var(--cyan);
-  background: rgba(0,212,255,.08);
-  border: 1px solid rgba(0,212,255,.25);
+  background: rgba(0,212,255,.1);
+  border: 1px solid rgba(0,212,255,.4);
   border-radius: 100px;
-  padding: 6px 18px;
-  margin-bottom: 22px;
+  padding: 8px 22px;
+  margin-bottom: 28px;
+  box-shadow: 0 0 20px rgba(0,212,255,.15);
 }
 
 .sol-title-big {
-  font-size: clamp(28px, 6vw, 48px) !important;
+  font-size: clamp(30px, 7vw, 52px) !important;
   font-weight: 900;
-  line-height: 1.2;
-  margin-bottom: 12px;
+  line-height: 1.15;
+  margin-bottom: 16px;
+  background: linear-gradient(135deg, #fff 30%, rgba(255,255,255,.75) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.sol-title-big .cyan {
+  background: linear-gradient(135deg, #00d4ff, #0090ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: none;
+  filter: drop-shadow(0 0 20px rgba(0,212,255,.5));
 }
 
 /* Subtitle paragraph */
 .sol-subtitle {
-  font-size: clamp(15px, 3.5vw, 18px);
-  color: var(--white-dim);
-  line-height: 1.75;
+  font-size: clamp(16px, 3.5vw, 19px);
+  color: rgba(255,255,255,.6);
+  line-height: 1.8;
   max-width: 520px;
-  margin: 0 auto 48px;
+  margin: 0 auto 52px;
 }
 
 /* Feature cards grid */
 .sol-cards-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  max-width: 640px;
-  margin: 0 auto 48px;
+  gap: 14px;
+  max-width: 680px;
+  margin: 0 auto 52px;
 }
 .sol-card {
-  background: linear-gradient(145deg, rgba(0,212,255,.06), rgba(0,150,255,.03));
-  border: 1px solid rgba(0,212,255,.2);
-  border-radius: 18px;
-  padding: 28px 24px;
+  position: relative;
+  background: linear-gradient(145deg, #0d1e35 0%, #081525 100%);
+  border: 1px solid rgba(0,212,255,.25);
+  border-radius: 20px;
+  padding: 30px 22px 26px;
   text-align: right;
-  transition: border-color .25s, transform .25s, box-shadow .25s;
+  overflow: hidden;
+  transition: border-color .3s, transform .3s, box-shadow .3s;
+}
+.sol-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 20% 20%, rgba(0,212,255,.08) 0%, transparent 65%);
+  pointer-events: none;
+}
+.sol-card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(0,212,255,.6), transparent);
+  opacity: 0;
+  transition: opacity .3s;
 }
 .sol-card:hover {
-  border-color: rgba(0,212,255,.5);
-  transform: translateY(-4px);
-  box-shadow: 0 12px 40px rgba(0,212,255,.12);
+  border-color: rgba(0,212,255,.6);
+  transform: translateY(-6px);
+  box-shadow: 0 20px 60px rgba(0,212,255,.18), 0 4px 16px rgba(0,0,0,.4);
 }
+.sol-card:hover::after { opacity: 1; }
+
 .sol-card-icon {
-  font-size: 30px;
-  margin-bottom: 12px;
+  font-size: 36px;
+  margin-bottom: 14px;
   display: block;
+  filter: drop-shadow(0 0 8px rgba(0,212,255,.4));
 }
 .sol-card-num {
-  font-size: 11px;
-  font-weight: 800;
+  font-size: 10px;
+  font-weight: 900;
   color: var(--cyan);
-  letter-spacing: 2px;
-  opacity: .7;
-  margin-bottom: 6px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  opacity: .8;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sol-card-num::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(0,212,255,.2);
 }
 .sol-card-text {
   font-size: clamp(14px, 3vw, 16px);
-  font-weight: 600;
+  font-weight: 700;
   color: var(--white);
-  line-height: 1.5;
+  line-height: 1.55;
 }
-.sol-card-text .cyan { color: var(--cyan); }
+.sol-card-text .cyan {
+  color: var(--cyan);
+  text-shadow: 0 0 12px rgba(0,212,255,.4);
+}
 
 /* Hook line */
 .sol-hook-line {
