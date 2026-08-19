@@ -279,3 +279,54 @@ document.addEventListener('click', e => {
   e.preventDefault();
   t.scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
+
+// ── Logos Carousel ────────────────────────────────────────
+let _logoPos = 0;
+let _logoPaused = false;
+let _logoSingleWidth = 0;
+let _logoRaf = null;
+
+document.addEventListener('DOMContentLoaded', function () {
+  initLogosCarousel();
+});
+
+function initLogosCarousel() {
+  const track = document.getElementById('logosTrack');
+  const container = document.getElementById('logosContainer');
+  if (!track || !container) return;
+
+  if (_logoRaf) cancelAnimationFrame(_logoRaf);
+
+  requestAnimationFrame(() => {
+    _logoSingleWidth = track.scrollWidth / 2;
+    _logoPos = 0;
+
+    function tick() {
+      if (!_logoPaused) {
+        _logoPos += 0.5;
+        if (_logoPos >= _logoSingleWidth) _logoPos = 0;
+        track.style.transform = `translateX(-${_logoPos}px)`;
+      }
+      _logoRaf = requestAnimationFrame(tick);
+    }
+    tick();
+  });
+
+  container.addEventListener('mouseenter', () => _logoPaused = true);
+  container.addEventListener('mouseleave', () => _logoPaused = false);
+}
+
+function logoNavBtn(dir) {
+  _logoPaused = true;
+  _logoPos += dir * 150;
+  if (_logoPos < 0) _logoPos = _logoSingleWidth + _logoPos;
+  if (_logoPos >= _logoSingleWidth) _logoPos = _logoPos - _logoSingleWidth;
+  const track = document.getElementById('logosTrack');
+  if (!track) return;
+  track.style.transition = 'transform 0.35s ease';
+  track.style.transform = `translateX(-${_logoPos}px)`;
+  setTimeout(() => {
+    track.style.transition = '';
+    _logoPaused = false;
+  }, 360);
+}

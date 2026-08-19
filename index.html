@@ -435,7 +435,7 @@
             font-weight: 600;
         }
 
-        /* ── Client Logos Grid ─────────────────────────────── */
+        /* ── Client Logos Carousel ─────────────────────────────── */
         .logos-section {
             padding: 56px 40px;
             background: linear-gradient(180deg, #07070f 0%, #0d0d1a 100%);
@@ -449,39 +449,78 @@
             letter-spacing: 3px;
             text-transform: uppercase;
             color: rgba(255, 255, 255, .25);
-            margin-bottom: 36px;
+            margin-bottom: 32px;
         }
 
-        .logos-grid {
+        .logos-carousel-wrapper {
             display: flex;
-            flex-wrap: wrap;
             align-items: center;
-            justify-content: center;
-            gap: 32px 48px;
-            max-width: 900px;
+            gap: 8px;
+            width: 100%;
+            max-width: 860px;
             margin: 0 auto;
+            direction: ltr;
+        }
+
+        .logos-track-container {
+            overflow: hidden;
+            flex: 1;
+            -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 10%, black 90%, transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0%, black 10%, black 90%, transparent 100%);
+        }
+
+        .logos-track {
+            display: flex;
+            align-items: center;
+            width: max-content;
+            will-change: transform;
         }
 
         .logo-item {
+            flex-shrink: 0;
+            padding: 0 20px;
             display: flex;
             align-items: center;
             justify-content: center;
-            opacity: 0.45;
-            transition: opacity .3s ease;
-        }
-
-        .logo-item:hover {
-            opacity: 0.85;
+            min-width: 80px;
         }
 
         .logo-item img {
-            height: 38px;
+            max-height: 56px;
+            max-width: 160px;
             width: auto;
-            max-width: 130px;
+            height: auto;
             object-fit: contain;
-            display: block;
             filter: brightness(0) invert(1);
+            opacity: 0.45;
+            transition: opacity 0.3s;
+            display: block;
         }
+
+        .logo-item.tall img {
+            max-height: 80px;
+        }
+
+        .logo-item img:hover { opacity: 0.85; }
+
+        .logo-nav-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(0,212,255,.08);
+            border: 1px solid rgba(0,212,255,.2);
+            color: #00d4ff;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+            flex-shrink: 0;
+            line-height: 1;
+        }
+
+        .logo-nav-btn:hover { background: rgba(0,212,255,.2); }
     </style>
     <!-- Meta Pixel Code -->
     <script>
@@ -686,18 +725,36 @@
         <!-- ══════════════════════════════════════════════ CLIENT LOGOS -->
         <section class="logos-section" id="logos-section">
             <div class="logos-label">עבדנו עם מאות עסקים, אלו חלקם</div>
-            <div class="logos-grid">
-                <div class="logo-item"><img src="logo-client-01.png" alt="" onerror="this.parentElement.style.display='none'" /></div>
-                <div class="logo-item"><img src="logo-client-02.png" alt="" onerror="this.parentElement.style.display='none'" /></div>
-                <div class="logo-item"><img src="logo-client-03.png" alt="" onerror="this.parentElement.style.display='none'" /></div>
-                <div class="logo-item"><img src="logo-client-04.png" alt="" onerror="this.parentElement.style.display='none'" /></div>
-                <div class="logo-item"><img src="logo-client-05.png" alt="" onerror="this.parentElement.style.display='none'" /></div>
-                <div class="logo-item"><img src="logo-client-06.png" alt="" onerror="this.parentElement.style.display='none'" /></div>
-                <div class="logo-item"><img src="logo-client-07.png" alt="" onerror="this.parentElement.style.display='none'" /></div>
-                <div class="logo-item"><img src="logo-client-08.png" alt="" onerror="this.parentElement.style.display='none'" /></div>
-                <div class="logo-item"><img src="logo-client-09.png" alt="" onerror="this.parentElement.style.display='none'" /></div>
-                <div class="logo-item"><img src="logo-client-10.png" alt="" onerror="this.parentElement.style.display='none'" /></div>
-                <div class="logo-item"><img src="logo-client-11.png" alt="" onerror="this.parentElement.style.display='none'" /></div>
+            <div class="logos-carousel-wrapper">
+                <button class="logo-nav-btn" onclick="logoNavBtn(-1)" aria-label="הקודם">&#8249;</button>
+                <div class="logos-track-container" id="logosContainer">
+                    <div class="logos-track" id="logosTrack">
+                        <div class="logo-item"><img src="logo-client-01.png" alt="" /></div>
+                        <div class="logo-item"><img src="logo-client-02.png" alt="" /></div>
+                        <div class="logo-item tall"><img src="logo-client-03.png" alt="" /></div>
+                        <div class="logo-item tall"><img src="logo-client-04.png" alt="" /></div>
+                        <div class="logo-item"><img src="logo-client-05.png" alt="" /></div>
+                        <div class="logo-item"><img src="logo-client-06.png" alt="" /></div>
+                        <div class="logo-item"><img src="logo-client-07.png" alt="" /></div>
+                        <div class="logo-item"><img src="logo-client-08.png" alt="" /></div>
+                        <div class="logo-item"><img src="logo-client-09.png" alt="" /></div>
+                        <div class="logo-item"><img src="logo-client-10.png" alt="" /></div>
+                        <div class="logo-item"><img src="logo-client-11.png" alt="" /></div>
+                        <!-- Duplicate for seamless loop -->
+                        <div class="logo-item"><img src="logo-client-01.png" alt="" /></div>
+                        <div class="logo-item"><img src="logo-client-02.png" alt="" /></div>
+                        <div class="logo-item tall"><img src="logo-client-03.png" alt="" /></div>
+                        <div class="logo-item tall"><img src="logo-client-04.png" alt="" /></div>
+                        <div class="logo-item"><img src="logo-client-05.png" alt="" /></div>
+                        <div class="logo-item"><img src="logo-client-06.png" alt="" /></div>
+                        <div class="logo-item"><img src="logo-client-07.png" alt="" /></div>
+                        <div class="logo-item"><img src="logo-client-08.png" alt="" /></div>
+                        <div class="logo-item"><img src="logo-client-09.png" alt="" /></div>
+                        <div class="logo-item"><img src="logo-client-10.png" alt="" /></div>
+                        <div class="logo-item"><img src="logo-client-11.png" alt="" /></div>
+                    </div>
+                </div>
+                <button class="logo-nav-btn" onclick="logoNavBtn(1)" aria-label="הבא">&#8250;</button>
             </div>
         </section>
 
