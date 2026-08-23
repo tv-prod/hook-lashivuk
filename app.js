@@ -74,6 +74,7 @@ function showVslPage() {
   initCounters();
   animateHeroEntrance();
   startVslVideo();
+  initLogosCarousel(); // Init here when element is actually visible and has width
 }
 
 // ── COUNTDOWN ─────────────────────────────────────────────
@@ -286,10 +287,7 @@ let _logoPaused = false;
 let _logoSingleWidth = 0;
 let _logoRaf = null;
 
-// Fix logo loop on all screen sizes: measure actual pixel width after images load
-window.addEventListener('load', function () {
-  initLogosCarousel();
-});
+// We initialize the logos carousel when the VSL page is shown (see showVslPage)
 
 function initLogosCarousel() {
   const track = document.getElementById('logosTrack');
