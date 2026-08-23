@@ -290,6 +290,8 @@ document.addEventListener('DOMContentLoaded', function () {
   initLogosCarousel();
 });
 
+let _logoRaf = null, _logoPaused = false, _logoPos = 0, _logoSingleWidth = 0;
+
 function initLogosCarousel() {
   const track = document.getElementById('logosTrack');
   const container = document.getElementById('logosContainer');
