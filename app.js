@@ -286,8 +286,19 @@ let _logoPaused = false;
 let _logoSingleWidth = 0;
 let _logoRaf = null;
 
+// Fix logo loop on all screen sizes: measure actual pixel width after images load
+window.addEventListener('load', function () {
+  const track = document.querySelector('.logos-track');
+  if (!track) return;
+  // Half the track width = one full set of logos (since we duplicated them)
+  const halfPx = track.scrollWidth / 2;
+  if (halfPx > 0) {
+    track.style.setProperty('--logos-scroll-x', '-' + halfPx + 'px');
+  }
+});
+
 document.addEventListener('DOMContentLoaded', function () {
-  initLogosCarousel();
+  // Old JS carousel code kept for backward compat but no longer drives animation
 });
 
 function initLogosCarousel() {
