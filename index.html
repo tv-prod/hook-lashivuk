@@ -468,9 +468,9 @@
             font-weight: 600;
         }
 
-        /* ── Client Logos Carousel (matching Steroids page) ─── */
+        /* ── Client Logos Carousel — CSS infinite scroll ─── */
         .logos-section {
-            padding: 64px 20px;
+            padding: 64px 0;
             background: linear-gradient(180deg, #07070f 0%, #0d0d1a 100%);
             position: relative;
             border-top: 1px solid rgba(0, 212, 255, 0.15);
@@ -489,33 +489,32 @@
             margin-bottom: 32px;
         }
 
-        .logos-carousel-wrapper {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            width: 100%;
-            max-width: 860px;
-            margin: 0 auto;
-            direction: ltr;
-        }
-
+        /* The outer clipping container with fade edges */
         .logos-track-container {
             overflow: hidden;
-            flex: 1;
-            -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 10%, black 90%, transparent 100%);
-            mask-image: linear-gradient(90deg, transparent 0%, black 10%, black 90%, transparent 100%);
+            width: 100%;
+            -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 8%, black 92%, transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0%, black 8%, black 92%, transparent 100%);
         }
 
+        /* The scrolling strip — CSS animation, always works regardless of JS timing */
         .logos-track {
             display: flex;
             align-items: center;
             width: max-content;
-            will-change: transform;
+            animation: logosScroll 28s linear infinite;
+        }
+
+        .logos-track:hover { animation-play-state: paused; }
+
+        @keyframes logosScroll {
+            0%   { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
         }
 
         .logo-item {
             flex-shrink: 0;
-            padding: 0 20px;
+            padding: 0 24px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -536,25 +535,6 @@
 
         .logo-item.tall img { max-height: 80px; }
         .logo-item img:hover { opacity: 0.85; }
-
-        .logo-nav-btn {
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            background: rgba(0,212,255,.08);
-            border: 1px solid rgba(0,212,255,.2);
-            color: #00d4ff;
-            font-size: 20px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: background 0.2s;
-            flex-shrink: 0;
-            line-height: 1;
-        }
-
-        .logo-nav-btn:hover { background: rgba(0,212,255,.2); }
     </style>
     <!-- Meta Pixel Code -->
     <script>
@@ -759,36 +739,32 @@
         <!-- ══════════════════════════════════════════════ CLIENT LOGOS -->
         <section class="logos-section" id="logos-section">
             <div class="logos-label">עסקים שכבר עובדים איתנו</div>
-            <div class="logos-carousel-wrapper">
-                <button class="logo-nav-btn" onclick="logoNavBtn(-1)" aria-label="הקודם">&#8249;</button>
-                <div class="logos-track-container" id="logosContainer">
-                    <div class="logos-track" id="logosTrack">
-                        <div class="logo-item"><img src="logo-client-01.png" alt="" /></div>
-                        <div class="logo-item"><img src="logo-client-02.png" alt="" /></div>
-                        <div class="logo-item tall"><img src="logo-client-03.png" alt="" /></div>
-                        <div class="logo-item tall"><img src="logo-client-04.png" alt="" /></div>
-                        <div class="logo-item"><img src="logo-client-05.png" alt="" /></div>
-                        <div class="logo-item"><img src="logo-client-06.png" alt="" /></div>
-                        <div class="logo-item"><img src="logo-client-07.png" alt="" /></div>
-                        <div class="logo-item"><img src="logo-client-08.png" alt="" /></div>
-                        <div class="logo-item"><img src="logo-client-09.png" alt="" /></div>
-                        <div class="logo-item"><img src="logo-client-10.png" alt="" /></div>
-                        <div class="logo-item"><img src="logo-client-11.png" alt="" /></div>
-                        <!-- Duplicate for seamless loop -->
-                        <div class="logo-item"><img src="logo-client-01.png" alt="" /></div>
-                        <div class="logo-item"><img src="logo-client-02.png" alt="" /></div>
-                        <div class="logo-item tall"><img src="logo-client-03.png" alt="" /></div>
-                        <div class="logo-item tall"><img src="logo-client-04.png" alt="" /></div>
-                        <div class="logo-item"><img src="logo-client-05.png" alt="" /></div>
-                        <div class="logo-item"><img src="logo-client-06.png" alt="" /></div>
-                        <div class="logo-item"><img src="logo-client-07.png" alt="" /></div>
-                        <div class="logo-item"><img src="logo-client-08.png" alt="" /></div>
-                        <div class="logo-item"><img src="logo-client-09.png" alt="" /></div>
-                        <div class="logo-item"><img src="logo-client-10.png" alt="" /></div>
-                        <div class="logo-item"><img src="logo-client-11.png" alt="" /></div>
-                    </div>
+            <div class="logos-track-container">
+                <div class="logos-track">
+                    <div class="logo-item"><img src="logo-client-01.png" alt="" /></div>
+                    <div class="logo-item"><img src="logo-client-02.png" alt="" /></div>
+                    <div class="logo-item tall"><img src="logo-client-03.png" alt="" /></div>
+                    <div class="logo-item tall"><img src="logo-client-04.png" alt="" /></div>
+                    <div class="logo-item"><img src="logo-client-05.png" alt="" /></div>
+                    <div class="logo-item"><img src="logo-client-06.png" alt="" /></div>
+                    <div class="logo-item"><img src="logo-client-07.png" alt="" /></div>
+                    <div class="logo-item"><img src="logo-client-08.png" alt="" /></div>
+                    <div class="logo-item"><img src="logo-client-09.png" alt="" /></div>
+                    <div class="logo-item"><img src="logo-client-10.png" alt="" /></div>
+                    <div class="logo-item"><img src="logo-client-11.png" alt="" /></div>
+                    <!-- Duplicate for seamless loop -->
+                    <div class="logo-item"><img src="logo-client-01.png" alt="" /></div>
+                    <div class="logo-item"><img src="logo-client-02.png" alt="" /></div>
+                    <div class="logo-item tall"><img src="logo-client-03.png" alt="" /></div>
+                    <div class="logo-item tall"><img src="logo-client-04.png" alt="" /></div>
+                    <div class="logo-item"><img src="logo-client-05.png" alt="" /></div>
+                    <div class="logo-item"><img src="logo-client-06.png" alt="" /></div>
+                    <div class="logo-item"><img src="logo-client-07.png" alt="" /></div>
+                    <div class="logo-item"><img src="logo-client-08.png" alt="" /></div>
+                    <div class="logo-item"><img src="logo-client-09.png" alt="" /></div>
+                    <div class="logo-item"><img src="logo-client-10.png" alt="" /></div>
+                    <div class="logo-item"><img src="logo-client-11.png" alt="" /></div>
                 </div>
-                <button class="logo-nav-btn" onclick="logoNavBtn(1)" aria-label="הבא">&#8250;</button>
             </div>
         </section>
 
