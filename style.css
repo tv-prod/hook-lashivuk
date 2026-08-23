@@ -101,8 +101,9 @@ a { text-decoration: none; color: inherit; }
 }
 .quiz-question.active {
   opacity: 1; transform: translateX(0);
-  pointer-events: all; position: relative;
+  pointer-events: auto; position: relative;
   animation: qIn .38s var(--ease) forwards;
+  z-index: 10;
 }
 .quiz-question.exit { animation: qOut .3s var(--ease) forwards; pointer-events: none; }
 
@@ -145,8 +146,8 @@ a { text-decoration: none; color: inherit; }
   box-shadow: 0 0 0 1px var(--cyan), 0 6px 24px rgba(0,212,255,.12);
 }
 .quiz-option--yes { border-color: rgba(0,212,255,.3); }
-.quiz-option > span:not(.opt-emoji) { order: 1; flex: 1; }
-.opt-emoji { font-size: 28px; flex-shrink: 0; display: block; margin-bottom: 0; order: 2; }
+.quiz-option > span:not(.opt-emoji) { order: 1; flex: 1; pointer-events: none; }
+.opt-emoji { font-size: 28px; flex-shrink: 0; display: block; margin-bottom: 0; order: 2; pointer-events: none; }
 
 /* ═══════════════════════════════════════════════════════
    LOADING SCREEN
