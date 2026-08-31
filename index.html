@@ -954,29 +954,6 @@
 
         </section>
 
-        <!-- ══════════════════════════════════════════════ PHOTO GALLERY -->
-        <div class="photo-gallery-wrapper">
-            <div class="photo-gallery-inner">
-                <div class="photo-gallery" id="photoGallery">
-                    <button class="gallery-btn gallery-btn--prev" id="galleryPrev" aria-label="הקודם">&#8250;</button>
-                    <button class="gallery-btn gallery-btn--next" id="galleryNext" aria-label="הבא">&#8249;</button>
-                    <div class="gallery-track" id="galleryTrack">
-                        <div class="gallery-slide">
-                            <div class="gallery-slide-frame"><img src="action1.jpg" alt="בשטח" /></div>
-                        </div>
-                        <div class="gallery-slide">
-                            <div class="gallery-slide-frame"><img src="action2.jpg" alt="ציוד" /></div>
-                        </div>
-                        <div class="gallery-slide">
-                            <div class="gallery-slide-frame"><img src="action3.jpg" alt="הפקה" /></div>
-                        </div>
-                        <div class="gallery-slide">
-                            <div class="gallery-slide-frame"><img src="action4.jpg" alt="סטודיו" /></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
 
         <!-- ══════════════════════════════════════════════ PRESS / ISRAEL HAYOM -->
         <section class="press-section" id="press-section">
@@ -1231,28 +1208,7 @@
     </div><!-- /vsl-phase -->
 
     <script src="app.js"></script>
-    <script>
-        /* ── Photo Gallery Navigator ──────────────────── */
-        (function () {
-            var track = document.getElementById('galleryTrack');
-            var prev = document.getElementById('galleryPrev');
-            var next = document.getElementById('galleryNext');
-            if (!track || !prev || !next) return;
-            var slides = track.querySelectorAll('.gallery-slide');
-            var total = slides.length;
-            var idx = 0;
-            function goTo(n) {
-                var maxIdx = total - 1;
-                if (n > maxIdx) idx = 0;
-                else if (n < 0) idx = maxIdx;
-                else idx = n;
-                var slideW = slides[0].offsetWidth;
-                track.style.transform = 'translateX(-' + (idx * slideW) + 'px)';
-            }
-            prev.addEventListener('click', function () { goTo(idx + 1); });
-            next.addEventListener('click', function () { goTo(idx - 1); });
-        })();
-    </script>
+
 
     <script>
         /* ── Video Testimonials Carousel ───────────────── */
