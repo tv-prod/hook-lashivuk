@@ -1122,13 +1122,7 @@
 
                 <div class="buy-card" data-scroll-reveal="scale-up" data-delay="120">
 
-                    <!-- FOMO: social proof micro-bar -->
-                    <div class="fomo-social-bar">
-                        <span class="fomo-dot"></span>
-                        <span class="fomo-buyers"><span id="buyersCount">17</span> איש רכשו היום</span>
-                        <span class="fomo-sep">·</span>
-                        <span class="fomo-live">🔴 חי</span>
-                    </div>
+
 
                     <div class="buy-badge">🔥 מחיר השקה בלעדי – לזמן מוגבל!</div>
                     <h2 class="buy-title">מוכנים לבנות תוכנית שיווק<br />שעובדת בשבילכם?</h2>
@@ -1299,21 +1293,7 @@
             tick();
         })();
 
-        /* ── FOMO Social Proof Counter ──────────────────── */
-        (function () {
-            var el = document.getElementById('buyersCount');
-            if (!el) return;
-            var count = parseInt(el.textContent, 10) || 17;
-            function maybeTick() {
-                var delay = 25000 + Math.random() * 55000; // 25–80s
-                setTimeout(function () {
-                    count++;
-                    el.textContent = count;
-                    maybeTick();
-                }, delay);
-            }
-            maybeTick();
-        })();
+
     </script>
 
 </body>
