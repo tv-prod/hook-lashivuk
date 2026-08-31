@@ -1112,6 +1112,67 @@ a { text-decoration: none; color: inherit; }
 /* ═══════════════════════════════════════════════════════
    BUY / PRICING SECTION (Value Stack - Creatorz + Paz)
    ═══════════════════════════════════════════════════════ */
+/* ── GUARANTEE CARD ──────────────────────────────────── */
+.guarantee-card {
+  background-color: #050a12;
+  border: 1px solid rgba(0, 212, 255, 0.4);
+  border-radius: var(--r-lg);
+  padding: 32px 40px;
+  margin: 0 auto 48px auto;
+  max-width: 680px;
+  text-align: right;
+  position: relative;
+}
+.guarantee-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.guarantee-icon {
+  color: var(--cyan);
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 6px rgba(0,212,255,.4));
+}
+.guarantee-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--white);
+  margin: 0;
+  line-height: 1.25;
+}
+.guarantee-text {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.6;
+  margin: 0;
+}
+.guarantee-text .cyan {
+  color: var(--cyan);
+  font-weight: 700;
+}
+@media (max-width: 768px) {
+  .guarantee-card {
+    padding: 24px;
+    margin-bottom: 32px;
+    border-radius: var(--r-md);
+  }
+  .guarantee-title {
+    font-size: 18px;
+  }
+  .guarantee-text {
+    font-size: 15px;
+  }
+  .guarantee-header {
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .guarantee-icon {
+    width: 24px; height: 24px;
+    margin-top: 2px;
+  }
+}
+
 .buy-section { padding: 72px 0 100px; }
 .buy-card {
   background: linear-gradient(160deg, #0d1117, #0d1a2e);
