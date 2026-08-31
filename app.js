@@ -100,6 +100,10 @@ function startCountdown() {
     const sTime = document.getElementById('stickyTime'); if (sTime) sTime.textContent = `${hS}:${mS}:${sS}`;
     const cTimer = document.getElementById('couponTimer'); if (cTimer) cTimer.textContent = `${hS}:${mS}:${sS}`;
 
+    const fomoH = document.getElementById('fomo-h'); if (fomoH) fomoH.textContent = hS;
+    const fomoM = document.getElementById('fomo-m'); if (fomoM) fomoM.textContent = mS;
+    const fomoS = document.getElementById('fomo-s'); if (fomoS) fomoS.textContent = sS;
+
     if (diff > 0) setTimeout(tick, 1000);
   }
   tick();
