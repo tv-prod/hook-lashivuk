@@ -79,11 +79,11 @@ function showVslPage() {
 
 // ── COUNTDOWN ─────────────────────────────────────────────
 function startCountdown() {
-  const KEY = 'hls_deadline';
+  const KEY = 'hls_deadline_3d';
   let deadline = parseInt(sessionStorage.getItem(KEY) || '0', 10);
   const now = Date.now();
   if (!deadline || deadline <= now) {
-    deadline = now + 24 * 60 * 60 * 1000;
+    deadline = now + 72 * 60 * 60 * 1000; // 3 days
     sessionStorage.setItem(KEY, deadline);
   }
   function tick() {

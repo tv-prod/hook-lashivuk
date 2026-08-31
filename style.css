@@ -243,7 +243,7 @@ a { text-decoration: none; color: inherit; }
 .urgency-bar {
   background: linear-gradient(180deg, #001a10, #002516);
   border-bottom: 1px solid rgba(0,255,136,.35);
-  padding: 6px 16px 8px;
+  padding: 6px 16px; /* thinner */
   position: sticky; top: 0; z-index: 400;
   box-shadow: 0 1px 10px var(--green-glow);
   transition: transform .45s var(--ease), opacity .45s var(--ease);
@@ -255,8 +255,8 @@ a { text-decoration: none; color: inherit; }
 }
 .urgency-inner {
   max-width: 740px; margin: 0 auto;
-  display: flex; flex-direction: column;
-  align-items: center; gap: 5px;
+  display: flex;
+  align-items: center; justify-content: center;
 }
 
 /* ── Timer row (prominent, outside pill) ── */
