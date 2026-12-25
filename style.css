@@ -433,16 +433,23 @@ a { text-decoration: none; color: inherit; }
 
 /* Hero stats */
 .hero-stats {
-  display: flex; align-items: center; justify-content: center;
-  gap: 20px; flex-wrap: wrap; margin-top: 36px;
-  padding: 20px; background: var(--black-card);
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  max-width: 600px; margin: 36px auto 0;
+  padding: 24px 8px; background: var(--black-card);
   border: 1px solid var(--black-border);
   border-radius: var(--r-md);
 }
-.hstat { display: flex; flex-direction: column; align-items: center; gap: 3px; }
-.hstat-num { font-size: 22px; font-weight: 900; color: var(--cyan); }
-.hstat-sub { font-size: 11px; color: var(--white-dim); }
-.hstat-div { width: 1px; height: 32px; background: var(--black-border); }
+.hstat { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 0 6px; text-align: center; }
+.hstat + .hstat { border-inline-start: 1px solid rgba(255,255,255,.1); }
+/* number and its "+" / star share one line, always left-to-right */
+.hstat-num {
+  display: inline-flex; align-items: center; justify-content: center; white-space: nowrap;
+  font-size: clamp(30px, 9vw, 44px); font-weight: 900; line-height: 1; color: var(--cyan);
+  font-variant-numeric: tabular-nums;
+}
+.hstat-num-plus { font-size: .75em; margin-left: 2px; }
+.hstat-star { width: .58em; height: .58em; margin-left: 6px; fill: #ffc83d; }
+.hstat-sub { font-size: clamp(13px, 3.6vw, 16px); font-weight: 500; line-height: 1.3; color: var(--white-dim); }
 
 /* ═══════════════════════════════════════════════════════
    PAIN SECTION – NEON CARDS (Midas style)
@@ -1564,14 +1571,6 @@ a { text-decoration: none; color: inherit; }
   color: var(--cyan); font-size: 13px; font-weight: 700;
   padding: 8px 18px; border-radius: 99px;
   letter-spacing: .3px;
-}
-
-/* ═══════════════════════════════════════════════════════
-   HSTAT PLUS SIGN
-   ═══════════════════════════════════════════════════════ */
-.hstat-num-plus {
-  font-size: 18px; font-weight: 900; color: var(--cyan);
-  line-height: 1;
 }
 
 /* ═══════════════════════════════════════════════════════
